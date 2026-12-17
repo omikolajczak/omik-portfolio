@@ -41,10 +41,14 @@ if ("IntersectionObserver" in window) {
     },
     { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
   );
-  items.forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 3) * 80}ms`;
-    io.observe(el);
-  });
+  // Wait for the intro preloader before revealing the first screen
+  const startDelay = document.documentElement.classList.contains("is-loading") ? 2000 : 0;
+  setTimeout(() => {
+    items.forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 3) * 80}ms`;
+      io.observe(el);
+    });
+  }, startDelay);
 } else {
   items.forEach((el) => el.classList.add("is-visible"));
 }
