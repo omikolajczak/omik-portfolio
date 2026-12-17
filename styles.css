@@ -181,7 +181,17 @@ h1, h2, h3, p { margin: 0; }
   margin: 22px auto 0;
 }
 
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
 /* ---------- Projects ---------- */
+
+#projects { scroll-margin-top: 100px; }
 
 .projects {
   display: grid;
@@ -211,6 +221,7 @@ h1, h2, h3, p { margin: 0; }
 .project-meta span { font-size: 14px; color: var(--gray-600); white-space: nowrap; }
 .project-meta .arrow { display: inline-block; transition: transform 0.25s ease; }
 .project-card:hover .arrow { transform: translate(3px, -3px); }
+.project-desc { margin-top: 6px; color: var(--gray-600); font-size: 14px; line-height: 1.55; max-width: 46ch; }
 
 /* ---------- Section headings ---------- */
 
@@ -404,6 +415,7 @@ h1, h2, h3, p { margin: 0; }
 
   .hero { padding: 56px 0 88px; }
   .hero p { font-size: 16px; }
+  .hero-actions .btn { flex: 1 1 140px; padding: 0 16px; }
 
   .projects { grid-template-columns: 1fr; gap: 40px; padding-bottom: 88px; }
   .project-meta { flex-direction: column; gap: 2px; }
