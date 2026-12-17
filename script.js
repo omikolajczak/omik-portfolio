@@ -48,3 +48,21 @@ if ("IntersectionObserver" in window) {
 } else {
   items.forEach((el) => el.classList.add("is-visible"));
 }
+
+// Logo spins while scrolling
+const logo = document.querySelector(".brand img");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (logo && !reduceMotion) {
+  let ticking = false;
+  const spin = () => {
+    logo.style.setProperty("--logo-spin", `${window.scrollY * 0.25}deg`);
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(spin);
+    }
+  }, { passive: true });
+  spin();
+}
