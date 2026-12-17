@@ -18,11 +18,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    try {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("omik-intro")) {
+        sessionStorage.setItem("omik-intro", "1");
+        document.documentElement.classList.add("is-loading");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <div class="preloader" aria-hidden="true"><img src="/assets/logo.svg" alt="" width="64" height="64"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
+    <div class="header-blur" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="wrapper">
       <a class="brand" href="/" aria-label="Oliwia Mikolajczak – home">
         <img src="/assets/logo.svg" alt="" width="40" height="40">
@@ -56,7 +66,7 @@
         <div class="section-head"><h2 class="h2 reveal">Services &amp; recognition</h2></div>
         <div class="expertise">
           <div class="expertise-col reveal">
-            <h3>Services</h3>
+            <h3 class="eyebrow">Services</h3>
             <ul class="services">
               <li>Web Design</li>
               <li>UX/UI Design</li>
@@ -65,7 +75,7 @@
             </ul>
           </div>
           <div class="expertise-col reveal">
-            <h3>Recognition</h3>
+            <h3 class="eyebrow">Recognition</h3>
             <ul class="awards">
               <li><strong>Awwwards</strong><span>2x Honorable Mention</span></li>
               <li><strong>Mindsparkle Mag</strong><span>Site of the Day</span></li>
@@ -107,29 +117,41 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrapper footer-main">
-      <h2 class="h2">Let’s work together</h2>
-      <button class="copy-email" type="button" data-email="oemikolajczak@gmail.com" aria-label="Copy e-mail address oemikolajczak@gmail.com">
-        <img src="/assets/avatar.png" alt="" width="40" height="40" loading="lazy">
-        <span class="label">oemikolajczak@gmail.com</span>
-        <span class="toast" role="status" aria-live="polite">Copied!</span>
-      </button>
-    </div>
-    <div class="footer-bottom">
-      <div class="wrapper">
-        <span>© Copyright 2026 omik.designs</span>
-        <div class="socials">
-          <span class="follow">Follow Me</span>
-          <a href="https://www.instagram.com/omik.designs" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/oliwia-mikolajczak/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
-          </a>
-          <a href="https://www.behance.net/omikolajczak" target="_blank" rel="noopener" aria-label="Behance">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.4 1.4-1.1 1.4-2.1C9.6 7.2 8 6.5 6 6.5H1.5v11H6.2c2 0 3.9-1 3.9-3.2 0-1.4-.7-2.5-1.9-2.9zM3.6 8.4h2c.8 0 1.6.2 1.6 1.2 0 .9-.6 1.2-1.4 1.2H3.6V8.4zm2.3 7.2H3.6v-3h2.4c1 0 1.6.4 1.6 1.5s-.8 1.5-1.7 1.5zM15 3.9h5v1.3h-5zM17.6 8.4c-2.8 0-4.6 1.9-4.6 4.5 0 2.7 1.7 4.5 4.6 4.5 2.1 0 3.5-1 4.2-3h-2.2c-.2.7-1.1 1.1-1.9 1.1-1.4 0-2.1-.8-2.1-2.2h6.3c.2-2.8-1.4-4.9-4.3-4.9zm-2 3.6c.1-1.1.8-1.8 1.9-1.8 1.2 0 1.8.7 1.9 1.8h-3.8z"/></svg>
-          </a>
+    <div class="wrapper footer-top">
+      <div class="footer-cta">
+        <span class="eyebrow">Have a project in mind?</span>
+        <h2 class="footer-title">Let’s work together</h2>
+        <button class="copy-email" type="button" data-email="oemikolajczak@gmail.com" aria-label="Copy e-mail address oemikolajczak@gmail.com">
+          <img src="/assets/avatar.png" alt="" width="40" height="40" loading="lazy">
+          <span><span class="label">oemikolajczak@gmail.com</span><br><span class="hint">Click to copy</span></span>
+          <span class="toast" role="status" aria-live="polite">Copied!</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Footer">
+          <span class="eyebrow">Pages</span>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="https://drive.google.com/file/d/1yX1s4BFHnSkMuN-bUv6U7ujNnozH0zNT/view?usp=drive_link" target="_blank" rel="noopener">Resume ↗</a></li>
+          </ul>
+        </nav>
+        <div>
+          <span class="eyebrow">Follow</span>
+          <ul>
+            <li><a href="https://www.instagram.com/omik.designs" target="_blank" rel="noopener">Instagram ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/oliwia-mikolajczak/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://www.behance.net/omikolajczak" target="_blank" rel="noopener">Behance ↗</a></li>
+            <li><a href="https://contra.com/oliwia_mikolajczak" target="_blank" rel="noopener">Contra ↗</a></li>
+          </ul>
         </div>
+      </div>
+    </div>
+    <div class="wrapper">
+      <div class="footer-bottom">
+        <span>© Copyright 2026 omik.designs</span>
+        <span class="footer-role">Digital Designer · Framer Expert</span>
+        <a class="to-top" href="#">Back to top ↑</a>
       </div>
     </div>
   </footer>
