@@ -243,6 +243,26 @@ h1, h2, h3, p { margin: 0; }
   letter-spacing: -0.01em;
 }
 
+/* ---------- Services & recognition ---------- */
+
+.expertise {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.expertise-col h3 { font-size: 14px; font-weight: 400; color: var(--gray-600); margin-bottom: 18px; }
+.expertise ul { list-style: none; margin: 0; padding: 0; }
+.services li { font-size: 21px; line-height: 1.55; }
+.awards li { display: flex; flex-direction: column; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.awards li:first-child { padding-top: 0; }
+.awards li:last-child { border-bottom: 0; padding-bottom: 0; }
+.awards strong { font-weight: 400; font-size: 21px; }
+.awards span { color: var(--gray-600); font-size: 15px; }
+
+.head-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
 /* ---------- How I work ---------- */
 
 .principles {
@@ -357,23 +377,6 @@ h1, h2, h3, p { margin: 0; }
 }
 .copy-email.copied .toast { opacity: 1; transform: none; }
 
-.footer-info {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  padding-top: 24px;
-  padding-bottom: 64px;
-}
-.footer-col h3 { font-size: 15px; font-weight: 500; margin-bottom: 18px; color: #fff; }
-.footer-col ul { list-style: none; margin: 0; padding: 0; }
-.services li { font-size: 17px; line-height: 1.6; }
-.awards { max-width: 460px; }
-.awards li { display: flex; flex-direction: column; padding: 14px 0; border-bottom: 1px solid #3a3a3a; }
-.awards li:first-child { padding-top: 0; }
-.awards li:last-child { border-bottom: 0; padding-bottom: 0; }
-.awards strong { font-weight: 400; font-size: 17px; }
-.awards span { color: #9a9a9a; font-size: 15px; }
-
 .footer-bottom { border-top: 1px solid #3a3a3a; }
 .footer-bottom .wrapper {
   display: flex;
@@ -445,7 +448,7 @@ h1, h2, h3, p { margin: 0; }
   .about-hero { grid-template-columns: 1fr; padding-bottom: 72px; }
   .about-hero img { order: -1; justify-self: stretch; max-width: none; }
 
-  .footer-info { grid-template-columns: 1fr; gap: 36px; padding-bottom: 48px; }
+  .expertise { grid-template-columns: 1fr; gap: 40px; }
   .footer-bottom .wrapper { height: auto; padding-top: 16px; padding-bottom: 16px; }
   .socials .follow { display: none; }
 }
